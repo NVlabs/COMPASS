@@ -4,6 +4,10 @@ This guide shows how to train and deploy COMPASS navigation policies on
 **NuRec Real2Sim** assets in Isaac Lab. Use Docker for local runs and OSMO for
 cloud runs.
 
+```{note}
+Windows 11 and DGX Spark are not supported by this workflow.
+```
+
 ## Docker workflow (recommended)
 
 ### 1. Prepare prerequisites
