@@ -318,17 +318,19 @@ same `--physics-backend` as training.
 
 ### 5. Export and deploy
 
+Run the conversion scripts from the COMPASS repo root; they load
+`configs/eval_config.gin` relative to the working directory.
+
 ```bash
-cd <output_dir>/
-python <path/to/COMPASS>/onnx_conversion.py \
+python onnx_conversion.py \
     -b <x_mobility_ckpt> \
     -r <residual_policy_ckpt> \
     -e carter \
     -o <output.onnx> \
     -j <output.jit>
 
-python <path/to/COMPASS>/trt_conversion.py \
-    -o <model.onnx> \
+python trt_conversion.py \
+    -o <output.onnx> \
     -t <output.engine>
 ```
 

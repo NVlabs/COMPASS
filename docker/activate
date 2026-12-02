@@ -98,9 +98,26 @@ for _arg in "$@"; do
     esac
 done
 '
+            # Isaac Lab main images keep Isaac Sim outside the venv; only
+            # `isaaclab -p` puts it on PYTHONPATH. Route script/-m/-c runs
+            # through it when the image has _isaac_sim; leave pip, --version
+            # and the bare REPL on the plain venv interpreter.
+            _py_route=$(cat <<'ROUTE'
+if [ -e /workspace/isaaclab/_isaac_sim ] && [ "$#" -gt 0 ]; then
+    case "$1" in
+        -V|--version|-h|--help) ;;
+        -m) [ "${2:-}" = pip ] || exec uv run --no-sync --project /workspace/isaaclab isaaclab -p "$@" ;;
+        *) exec uv run --no-sync --project /workspace/isaaclab isaaclab -p "$@" ;;
+    esac
+fi
+exec "$0" "$@"
+ROUTE
+)
+            _exec_tail="bash -c '${_py_route}' ${_cmd} \"\$@\""
             ;;
         *)
             _host_bypass_block=''
+            _exec_tail="${_cmd} \"\$@\""
             ;;
     esac
     cat > "${_COMPASS_SHIM_DIR}/${_cmd}" <<EOF
@@ -134,11 +151,11 @@ exec docker exec \${docker_flags} \\
     -e "HF_TOKEN=\${HF_TOKEN:-}" \\
     -e "DISPLAY=\${DISPLAY:-}" \\
     "${_COMPASS_CONTAINER}" \\
-    ${_cmd} "\$@"
+    ${_exec_tail}
 EOF
     chmod +x "${_COMPASS_SHIM_DIR}/${_cmd}"
 done
-unset _cmd _compass_shim_cmds _host_bypass_block
+unset _cmd _compass_shim_cmds _host_bypass_block _exec_tail _py_route
 
 # Stash + rewrite PATH and PS1.
 _COMPASS_OLD_PATH="${PATH}"

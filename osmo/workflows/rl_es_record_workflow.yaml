@@ -48,6 +48,14 @@ workflow:
         # Generate your W&B API key: https://wandb.ai/authorize
         export WANDB_API_KEY={{wandb_api_key}}
 
+        # Kit-based Isaac Lab images keep Isaac Sim outside the venv; only `isaaclab -p`
+        # exposes it. Kitless images have no _isaac_sim and use the venv python directly.
+        if [ -e /workspace/isaaclab/_isaac_sim ]; then
+          PYRUN="uv run --no-sync --project /workspace/isaaclab isaaclab -p"
+        else
+          PYRUN="python"
+        fi
+
         # Download and unpack the COMPASS USDs from HuggingFace.
         echo "Downloading compass_usds.zip from huggingface.co/nvidia/COMPASS"
         python -m huggingface_hub.commands.huggingface_cli \
@@ -68,7 +76,7 @@ workflow:
         mv ./base_policy/x_mobility-nav2-semantic_action_path.ckpt ./base_policy/model.ckpt
 
         # Launch recording.
-        CMD="python record.py -c configs/distillation_dataset_config.yaml -o $OUTPUT_DIR -b ./base_policy/model.ckpt --dataset-name {{dataset_name}}"
+        CMD="$PYRUN record.py -c configs/distillation_dataset_config.yaml -o $OUTPUT_DIR -b ./base_policy/model.ckpt --dataset-name {{dataset_name}}"
 
         echo $CMD
         eval $CMD

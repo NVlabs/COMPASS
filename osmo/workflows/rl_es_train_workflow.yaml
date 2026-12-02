@@ -62,6 +62,14 @@ workflow:
         # Generate your W&B API key: https://wandb.ai/authorize
         export WANDB_API_KEY={{wandb_api_key}}
 
+        # Kit-based Isaac Lab images keep Isaac Sim outside the venv; only `isaaclab -p`
+        # exposes it. Kitless images have no _isaac_sim and use the venv python directly.
+        if [ -e /workspace/isaaclab/_isaac_sim ]; then
+          PYRUN="uv run --no-sync --project /workspace/isaaclab isaaclab -p"
+        else
+          PYRUN="python"
+        fi
+
         EMBODIMENT={{embodiment}}
         ENVIRONMENT={{environment}}
         NO_RESIDUAL={{no_residual}}
@@ -132,7 +140,7 @@ workflow:
         # spawns its own Isaac Sim instance + env; gradients sync via manual
         # all-reduce in PPO.update. Total parallel envs = {{num_gpus}} *
         # num_envs. NuRec assets are memory-heavy, so tune --num-envs per GPU.
-        TRAIN_CMD="python -m torch.distributed.run --nproc_per_node={{num_gpus}} run.py --distributed -c $TRAIN_CONFIG -o $OUTPUT_DIR -n {{wandb_project_name}} -r {{wandb_run_name}} --logger wandb --video --num_envs {{num_envs}} $RENDERER_ARGS"
+        TRAIN_CMD="$PYRUN -m torch.distributed.run --nproc_per_node={{num_gpus}} run.py --distributed -c $TRAIN_CONFIG -o $OUTPUT_DIR -n {{wandb_project_name}} -r {{wandb_run_name}} --logger wandb --video --num_envs {{num_envs}} $RENDERER_ARGS"
 
         if [[ -n $EMBODIMENT ]]; then
           TRAIN_CMD+=" --embodiment $EMBODIMENT"
@@ -167,7 +175,7 @@ workflow:
         # fine for a one-shot eval at the end of training.
         eval_ckpt=$(ls $OUTPUT_DIR/model_*.pt | sort -V | tail -n 1)
         ckpt_name=$(basename "$eval_ckpt")
-        EVAL_CMD="python run.py -c $EVAL_CONFIG -o $OUTPUT_DIR -p $eval_ckpt -n {{wandb_project_name}} -r eval_{{wandb_run_name}}_$ckpt_name --logger wandb --video --video_interval 1 --num_envs {{num_envs}} $RENDERER_ARGS"
+        EVAL_CMD="$PYRUN run.py -c $EVAL_CONFIG -o $OUTPUT_DIR -p $eval_ckpt -n {{wandb_project_name}} -r eval_{{wandb_run_name}}_$ckpt_name --logger wandb --video --video_interval 1 --num_envs {{num_envs}} $RENDERER_ARGS"
         if [[ -z $NO_RESIDUAL ]]; then
           EVAL_CMD+=" -b ./model.ckpt"
         fi
