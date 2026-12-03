@@ -135,6 +135,13 @@ case "\${host_pwd}" in
         ;;
 esac
 
+# Forward DISPLAY only when a viewport is requested (--viz); headless runs must
+# not touch the host X server (Kit fails with GLXBadFBConfig when DISPLAY=:0).
+display_flags=()
+for a in "\$@"; do
+    case "\$a" in --viz|--viz=*) display_flags=(-e "DISPLAY=\${DISPLAY:-}"); break;; esac
+done
+
 # stdin tty: -t for interactive sessions (REPL, tensorboard hot keys); fall back
 # to -i alone when stdin isn't a tty (CI, piped input).
 if [ -t 0 ] && [ -t 1 ]; then
@@ -149,7 +156,7 @@ exec docker exec \${docker_flags} \\
     -e "LOGNAME=\$(id -un)" \\
     -e "WANDB_API_KEY=\${WANDB_API_KEY:-}" \\
     -e "HF_TOKEN=\${HF_TOKEN:-}" \\
-    -e "DISPLAY=\${DISPLAY:-}" \\
+    "\${display_flags[@]}" \\
     "${_COMPASS_CONTAINER}" \\
     ${_exec_tail}
 EOF

@@ -94,7 +94,9 @@ _compass_run_args() {
         # getpass.getuser() checks these before attempting a passwd lookup.
         -e "USER=$(id -un)"
         -e "LOGNAME=$(id -un)"
-        -e "DISPLAY=${DISPLAY:-}"
+        # DISPLAY is intentionally NOT set here: a headless run must not depend on the
+        # host X server (Kit fails with GLXBadFBConfig when DISPLAY=:0). It is forwarded
+        # per-exec only when a viewport is requested (--viz) or for `shell`.
         -e "WANDB_API_KEY=${WANDB_API_KEY:-}"
         -e "HF_TOKEN=${HF_TOKEN:-}"
         # Already ENV in Dockerfile.rl; redundant flags are harmless and explicit.
@@ -217,7 +219,12 @@ cmd_exec() {
     # against a non-tty stdin errors with "cannot attach stdin to a TTY-enabled".
     local exec_flags="-i"
     if [ -t 0 ] && [ -t 1 ]; then exec_flags="-it"; fi
-    exec docker exec ${exec_flags} -w "${cont_pwd}" \
+    local display_flags=()
+    local a
+    for a in "$@"; do
+        if [[ "$a" == --viz || "$a" == --viz=* ]]; then display_flags=(-e "DISPLAY=${DISPLAY:-}"); break; fi
+    done
+    exec docker exec ${exec_flags} -w "${cont_pwd}" "${display_flags[@]}" \
         -e "USER=$(id -un)" -e "LOGNAME=$(id -un)" "${CONTAINER_NAME}" "$@"
 }
 
@@ -226,6 +233,7 @@ cmd_shell() {
     local exec_flags="-i"
     if [ -t 0 ] && [ -t 1 ]; then exec_flags="-it"; fi
     exec docker exec ${exec_flags} -w "${CONT_REPO_DIR}" \
+        -e "DISPLAY=${DISPLAY:-}" \
         -e "USER=$(id -un)" -e "LOGNAME=$(id -un)" "${CONTAINER_NAME}" bash
 }
 

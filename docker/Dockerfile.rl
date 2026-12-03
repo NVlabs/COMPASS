@@ -1,8 +1,8 @@
 # Default Isaac Lab image shared by local Docker and OSMO RL workflows.
 # Isaac Lab main is uv-only: there is no isaaclab.sh, and the image provides a
 # virtual environment (/opt/isaaclab-venv) whose `python` is first on PATH. Kit-based tags
-# (latest-main) additionally need `isaaclab -p` to expose Isaac Sim; docker/activate does this.
-ARG COMPASS_BASE_IMAGE=nvcr.io/0947644777160149/internal/isaac-lab:latest-main
+# (latest-release-3.1.0) additionally need `isaaclab -p` to expose Isaac Sim; docker/activate does this.
+ARG COMPASS_BASE_IMAGE=nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0
 FROM ${COMPASS_BASE_IMAGE}
 
 # Omniverse runtime env (required for any kit / pip step run as root in the container).

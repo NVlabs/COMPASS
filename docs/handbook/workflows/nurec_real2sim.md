@@ -84,8 +84,8 @@ for your renderer:
 
 | Isaac Lab version | `COMPASS_BASE_IMAGE` | Renderer (`--camera-renderer`) | Physics backend | Known limitations |
 |---|---|---|---|---|
-| main (3.1) | `nvcr.io/0947644777160149/internal/isaac-lab:latest-main` | `isaac_rtx` | PhysX | - |
-| main (3.1) | `nvcr.io/0947644777160149/internal/isaac-lab:latest-main-kitless` | `ovrtx` | Newton with MJWarp (`newton`, default) or standalone OvPhysX (`ovphysx`) | OVRTX returns invalid depth; no Kit viewport. |
+| release 3.1.0 | `nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0` | `isaac_rtx` | PhysX | - |
+| release 3.1.0 | `nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0-kitless` | `ovrtx` | Newton with MJWarp (`newton`, default) or standalone OvPhysX (`ovphysx`) | OVRTX returns invalid depth; no Kit viewport. |
 
 If a container already exists for this checkout, run `./docker/run.sh down`
 after rebuilding (or when switching between the Isaac RTX and OVRTX images) and before
@@ -128,9 +128,9 @@ viewport or `--visualizer none` to disable visualization.
 ##### Build and start the container
 
 ```bash
-export COMPASS_BASE_IMAGE="nvcr.io/0947644777160149/internal/isaac-lab:latest-main"
-# Builds compass-rl:isaaclab-main and selects it when launching the container.
-export COMPASS_IMAGE_TAG="isaaclab-main"
+export COMPASS_BASE_IMAGE="nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0"
+# Builds compass-rl:isaaclab-release-3.1.0 and selects it when launching the container.
+export COMPASS_IMAGE_TAG="isaaclab-release-3.1.0"
 
 ./docker/run.sh build
 source ./docker/activate
@@ -244,9 +244,9 @@ select standalone OvPhysX with `--physics-backend ovphysx`.
 ##### Build and start the container
 
 ```bash
-export COMPASS_BASE_IMAGE="nvcr.io/0947644777160149/internal/isaac-lab:latest-main-kitless"
-# Builds compass-rl:isaaclab-main-kitless and selects it when launching the container.
-export COMPASS_IMAGE_TAG="isaaclab-main-kitless"
+export COMPASS_BASE_IMAGE="nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0-kitless"
+# Builds compass-rl:isaaclab-release-3.1.0-kitless and selects it when launching the container.
+export COMPASS_IMAGE_TAG="isaaclab-release-3.1.0-kitless"
 
 ./docker/run.sh down   # if a container from another image exists
 ./docker/run.sh build
@@ -358,7 +358,7 @@ the Hugging Face dataset default branch; pass it only to pin a specific
 revision.
 
 The launcher builds `docker/Dockerfile.rl` on its default base image
-(`nvcr.io/0947644777160149/internal/isaac-lab:latest-main`). Pass
+(`nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0`). Pass
 `--base-image <image>` to build on a different one. Select the renderer with
 `--camera-renderer`.
 
@@ -367,11 +367,11 @@ The launcher builds `docker/Dockerfile.rl` on its default base image
 Training example:
 
 ```bash
-docker pull nvcr.io/0947644777160149/internal/isaac-lab:latest-main
+docker pull nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0
 
 python osmo/run_osmo.py train \
     --experiment-name carter-galileo-osmo \
-    --base-image nvcr.io/0947644777160149/internal/isaac-lab:latest-main \
+    --base-image nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0 \
     --wandb-project compass-nurec \
     --embodiment carter \
     --nurec-scene nova_carter-galileo \
@@ -385,7 +385,7 @@ Evaluation example:
 ```bash
 python osmo/run_osmo.py eval \
     --experiment-name carter-galileo-osmo-eval \
-    --base-image nvcr.io/0947644777160149/internal/isaac-lab:latest-main \
+    --base-image nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0 \
     --wandb-project compass-nurec \
     --checkpoint <residual-wandb-artifact> \
     --embodiment carter \
@@ -403,11 +403,11 @@ same backend for training and evaluation.
 Training example:
 
 ```bash
-docker pull nvcr.io/0947644777160149/internal/isaac-lab:latest-main-kitless
+docker pull nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0-kitless
 
 python osmo/run_osmo.py train \
     --experiment-name carter-galileo-osmo-ovrtx \
-    --base-image nvcr.io/0947644777160149/internal/isaac-lab:latest-main-kitless \
+    --base-image nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0-kitless \
     --wandb-project compass-nurec \
     --embodiment carter \
     --nurec-scene nova_carter-galileo \
@@ -422,7 +422,7 @@ Evaluation example:
 ```bash
 python osmo/run_osmo.py eval \
     --experiment-name carter-galileo-osmo-ovrtx-eval \
-    --base-image nvcr.io/0947644777160149/internal/isaac-lab:latest-main-kitless \
+    --base-image nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0-kitless \
     --wandb-project compass-nurec \
     --checkpoint <residual-wandb-artifact> \
     --embodiment carter \

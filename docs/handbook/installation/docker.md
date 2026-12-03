@@ -56,7 +56,7 @@ notes, the git workflow, and troubleshooting.
 
 ### `build`
 
-Builds `compass-rl:latest` from `nvcr.io/0947644777160149/internal/isaac-lab:latest-main`
+Builds `compass-rl:latest` from `nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0`
 by default. `COMPASS_BASE_IMAGE` selects the full Isaac Lab base image reference
 (registry, repository, and tag or digest). `COMPASS_IMAGE_TAG` names the resulting
 COMPASS image; an explicit `./docker/run.sh build mytag` overrides that output tag.
@@ -65,9 +65,9 @@ Re-running is fast because Docker layer-caches.
 To build against another compatible Isaac Lab image:
 
 ```bash
-# Replace <isaac-lab-image> with an image reference, such as nvcr.io/0947644777160149/internal/isaac-lab:latest-main.
+# Replace <isaac-lab-image> with an image reference, such as nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0.
 export COMPASS_BASE_IMAGE="<isaac-lab-image>"
-# Choose a tag matching your base image version, such as isaaclab-main (default: latest).
+# Choose a tag matching your base image version, such as isaaclab-release-3.1.0 (default: latest).
 # Used to build compass-rl:<tag> and select it when launching the container.
 export COMPASS_IMAGE_TAG="<compass-image-tag>"
 ./docker/run.sh build
