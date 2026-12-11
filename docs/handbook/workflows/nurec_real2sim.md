@@ -56,7 +56,7 @@ Use one `--nurec-scene <scene>` flag per scene. Available scenes:
 | `hand_hold-endeavor-wormhole` | Conference room, Endeavor building |
 | `hand_hold-endeavor-wormhole-table` | Conference room (with table), Endeavor |
 | `hand_hold-voyager-babyboom` | Conference room, Voyager building |
-| `xgrid-wormhole` | Wormhole conference room with sim objects |
+| `xgrids-wormhole` | Wormhole conference room with sim objects |
 
 ```{note}
 You must accept the dataset terms on Hugging Face before downloading.
@@ -100,11 +100,11 @@ These flags apply to both renderers, covered in the next two sections:
   alias for `--environment`; assets must already be installed.
 - `--nurec-usd-file`: NuRec USD filename under the selected scene folder.
   Defaults to `particle_spg-runtime.usdz`; override it only when testing a
-  custom NuRec USD. For `xgrid-wormhole`, use
+  custom NuRec USD. For `xgrids-wormhole`, use
   `stage_particle_with_sim_objects.usd`.
 - `--nurec-omap-file`: optional occupancy-map YAML filename under the selected
   scene folder. Omit it to use the scene default, usually
-  `occupancy_map.yaml`. For `xgrid-wormhole`, use
+  `occupancy_map.yaml`. For `xgrids-wormhole`, use
   `occupancy_map_with_sim_objects.yaml`.
 - `--spg-runtime`: advanced override for custom SPG-runtime USDs. Usually omit
   it; COMPASS automatically enables SPG for `particle_spg-runtime.usdz` when
@@ -164,6 +164,9 @@ python run.py \
 This command uses the default `particle_spg-runtime.usdz`. Use
 `--nurec-usd-file <filename>` to choose another USD from the selected scene
 folder.
+
+For `xgrids-wormhole`, specify the USD and occupancy map with:
+`--nurec-usd-file stage_particle_with_sim_objects.usd --nurec-omap-file occupancy_map_with_sim_objects.yaml`.
 
 ##### Visualization
 

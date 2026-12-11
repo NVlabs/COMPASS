@@ -45,7 +45,7 @@ def _make_prim_leaf(scene_name: str) -> str:
 
 
 NUREC_SCENE_OVERRIDES = {
-    "xgrid-wormhole": {
+    "xgrids-wormhole": {
         "omap_file": "occupancy_map_with_sim_objects.yaml",
     },
 }
