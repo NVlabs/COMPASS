@@ -161,14 +161,17 @@ def _configure_kit_visualizer(env_cfg):
 # Newton Visualizer Setup
 ################################
 def _configure_newton_visualizer(env_cfg):
-    """Configure Newton visualizer framing and follow-camera panel."""
+    """Configure the Newton viewer to show the robot camera, with a free perspective view."""
+    from isaaclab.visualizers import PerspectiveCameraCfg, SceneCameraCfg
     from isaaclab_visualizers.newton import NewtonVisualizerCfg
 
     newton_viz_cfg = NewtonVisualizerCfg()
     newton_viz_cfg.eye = KIT_VIEWER_EYE
     newton_viz_cfg.lookat = KIT_VIEWER_LOOKAT
-    newton_viz_cfg.tiled_cam_view = True
-    newton_viz_cfg.tiled_cam_num = 1
-    newton_viz_cfg.tiled_cam_target_prim_path = "/World/envs/*/Robot"
-    newton_viz_cfg.tiled_cam_eye = KIT_VIEWER_EYE
+    # Show the robot camera as the main view; the perspective view stays in the source dropdown.
+    cameras = [PerspectiveCameraCfg(eye=KIT_VIEWER_EYE, lookat=KIT_VIEWER_LOOKAT)]
+    robot_camera = getattr(env_cfg.scene, "camera", None)
+    if robot_camera is not None:
+        cameras.insert(0, SceneCameraCfg(prim_path=robot_camera.prim_path))
+    newton_viz_cfg.cameras = cameras
     _append_visualizer_cfg(env_cfg, newton_viz_cfg)

@@ -96,7 +96,7 @@ _compass_run_args() {
         -e "LOGNAME=$(id -un)"
         # DISPLAY is intentionally NOT set here: a headless run must not depend on the
         # host X server (Kit fails with GLXBadFBConfig when DISPLAY=:0). It is forwarded
-        # per-exec only when a viewport is requested (--viz) or for `shell`.
+        # per-exec only when a viewport is requested (--viz/--visualizer) or for `shell`.
         -e "WANDB_API_KEY=${WANDB_API_KEY:-}"
         -e "HF_TOKEN=${HF_TOKEN:-}"
         # Already ENV in Dockerfile.rl; redundant flags are harmless and explicit.
@@ -222,7 +222,7 @@ cmd_exec() {
     local display_flags=()
     local a
     for a in "$@"; do
-        if [[ "$a" == --viz || "$a" == --viz=* ]]; then display_flags=(-e "DISPLAY=${DISPLAY:-}"); break; fi
+        if [[ "$a" == --viz || "$a" == --viz=* || "$a" == --visualizer || "$a" == --visualizer=* ]]; then display_flags=(-e "DISPLAY=${DISPLAY:-}"); break; fi
     done
     exec docker exec ${exec_flags} -w "${cont_pwd}" "${display_flags[@]}" \
         -e "USER=$(id -un)" -e "LOGNAME=$(id -un)" "${CONTAINER_NAME}" "$@"
