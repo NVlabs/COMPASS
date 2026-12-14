@@ -13,7 +13,7 @@ Windows 11 and DGX Spark are not supported by this workflow.
 ### 1. Prepare prerequisites
 
 - Docker with the NVIDIA Container Toolkit.
-- An NVIDIA GPU + driver that satisfies the Isaac Sim 6.1 requirements.
+- An NVIDIA GPU + driver that satisfies the Isaac Lab 3.1 requirements.
 - A Hugging Face token with access to the COMPASS and NuRec assets.
 - The Hugging Face CLI on the host.
 
