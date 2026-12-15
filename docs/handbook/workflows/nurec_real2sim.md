@@ -111,6 +111,9 @@ These flags apply to both renderers, covered in the next two sections:
   `--nurec-scene` is set.
 - `--num_envs`: number of environments (per GPU when distributed); set
   according to your VRAM.
+- `--num_iterations`: number of training iterations; overrides `run.num_iterations`
+  (1000 in `train_config_real2sim.gin`). The distance curriculum is scheduled over this
+  value, so it is not just an early stop.
 - `--precompute_valid_poses`: recommended for constrained Real2Sim scenes.
 - `--camera-renderer`: `isaac_rtx` (default) or `ovrtx`.
 - `--physics-backend`: `physx` (default with Isaac RTX), `newton` (default with

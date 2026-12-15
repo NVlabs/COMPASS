@@ -163,6 +163,11 @@ parser.add_argument(
 )
 parser.add_argument("--num_envs", type=int, help="Number of environments")
 parser.add_argument(
+    "--num_iterations",
+    type=int,
+    help="Number of iterations (overrides run.num_iterations from the gin config)",
+)
+parser.add_argument(
     "--precompute_valid_poses",
     action="store_true",
     default=False,
@@ -548,6 +553,8 @@ def main():
         gin.bind_parameter("run.environment", args_cli.environment)
     if args_cli.num_envs is not None:
         gin.bind_parameter("run.num_envs", args_cli.num_envs)
+    if args_cli.num_iterations is not None:
+        gin.bind_parameter("run.num_iterations", args_cli.num_iterations)
     if args_cli.precompute_valid_poses:
         gin.bind_parameter("run.precompute_valid_poses", True)
     if args_cli.precompute_valid_orientations:
