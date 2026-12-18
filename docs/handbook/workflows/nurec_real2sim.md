@@ -85,7 +85,7 @@ for your renderer:
 | Isaac Lab version | `COMPASS_BASE_IMAGE` | Renderer (`--camera-renderer`) | Physics backend | Known limitations |
 |---|---|---|---|---|
 | release 3.1.0 | `nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0` | `isaac_rtx` | PhysX | - |
-| release 3.1.0 | `nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0-kitless` | `ovrtx` | Newton with MJWarp (`newton`, default) or standalone OvPhysX (`ovphysx`) | OVRTX returns invalid depth; no Kit viewport. |
+| release 3.1.0 | `nvcr.io/0947644777160149/internal/isaac-lab:latest-release-3.1.0-kitless` | `ovrtx` | Newton with MJWarp (`newton`, default) or standalone OvPhysX (`ovphysx`) | No Kit viewport. |
 
 If a container already exists for this checkout, run `./docker/run.sh down`
 after rebuilding (or when switching between the Isaac RTX and OVRTX images) and before
@@ -121,6 +121,10 @@ These flags apply to both renderers, covered in the next two sections:
 
 Output checkpoints are written as `<output_dir>/model_<iter>.pt`; check
 `<output_dir>/videos/` for rollout videos.
+
+`skipToneMapping` (`omni:rtx:gaussian:skipTonemapping:enabled`) needs no flag: when the
+camera has a PPISP, Isaac Lab sets it to `false` so splats are tone mapped before PPISP;
+with it `true`, raw linear HDR frames look dark or black.
 
 #### Use the Isaac RTX renderer with PhysX
 
@@ -491,8 +495,8 @@ after dropping the first 5 warm-up iterations.
 Compared with Isaac RTX + PhysX, the iteration is about 3.3× faster
 (347 s to 104.5 s). Rendering plus RGB observation drops from 188 s to 15 s,
 and physics from 52 s to 9 s. The base policy takes the same time in both, so it
-becomes the main cost. The depth observation is not rendered under OVRTX (see
-the renderer and base image table), so these numbers do not include it.
+becomes the main cost. These numbers were measured without the depth observation, so they do not
+include its rendering cost.
 
 ## Troubleshooting
 

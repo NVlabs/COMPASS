@@ -357,8 +357,10 @@ def run(
     else:
         local_rank = 0
         global_rank = 0
-        device = (args_cli.device if args_cli.camera_renderer == "ovrtx" else
-                  "cuda" if torch.cuda.is_available() else "cpu")
+        # Use --device when given; otherwise pick the GPU if available (the launcher may
+        # leave args_cli.device as None).
+        device = (getattr(args_cli, "device", None) or
+                  ("cuda" if torch.cuda.is_available() else "cpu"))
         is_rank_zero = True
 
     # Setup logger. Only rank 0 writes TensorBoard / W&B / artifacts; other ranks get
